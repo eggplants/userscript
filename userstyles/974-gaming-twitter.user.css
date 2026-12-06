@@ -25,27 +25,27 @@
   div.r-kemksi,
   div.r-14lw9ot,
   div.r-5zmot {
-    background: linear-gradient(
+    background: repeating-linear-gradient(
         135deg,
-        rgba(255, 0, 0, 1),
-        rgba(255, 136, 0, 1),
-        rgba(255, 255, 0, 1),
-        rgba(136, 255, 0, 1),
-        rgba(0, 255, 0, 1),
-        rgba(0, 136, 255, 1),
-        rgba(0, 0, 255, 1),
-        rgba(136, 0, 255, 1),
-        rgba(255, 0, 0, 1)
+        rgba(255, 0, 0, 1) 0,
+        rgba(255, 136, 0, 1) 35.36px,
+        rgba(255, 255, 0, 1) 70.71px,
+        rgba(136, 255, 0, 1) 106.07px,
+        rgba(0, 255, 0, 1) 141.42px,
+        rgba(0, 136, 255, 1) 176.78px,
+        rgba(0, 0, 255, 1) 212.13px,
+        rgba(136, 0, 255, 1) 247.49px,
+        rgba(255, 0, 0, 1) 282.84px
       )
-      0% center/200%;
+      0 0 / calc(100% + 400px) 100% no-repeat;
     animation: gaming-back 1s linear infinite;
   }
   @keyframes gaming-back {
     0% {
-      background-position-x: 0%;
+      background-position-x: 0;
     }
     100% {
-      background-position-x: 200%;
+      background-position-x: -400px;
     }
   }
 }
