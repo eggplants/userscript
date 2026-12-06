@@ -8,60 +8,51 @@
 ==/UserStyle== */
 
 @-moz-document domain("x.com"), domain("twitter.com") {
-  *,
-  * > * {
+  :root * {
+    color: #fff !important;
+    border-color: #fff !important;
+  }
+  :root button,
+  :root [role="button"],
+  :root a[role="link"] {
+    background-color: transparent !important;
+  }
+  :root::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2147483647;
+    width: 400vw;
+    height: 100vh;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      135deg,
+      #f00 0,
+      #ff0 35.355vw,
+      #0f0 70.711vw,
+      #0ff 106.066vw,
+      #00f 141.421vw,
+      #f0f 176.777vw,
+      #f00 212.132vw
+    );
+    mix-blend-mode: multiply;
+    will-change: transform;
     animation: gaming 1s linear infinite;
+  }
+  :root:has(body[style*="rgb(255, 255, 255)"]) * {
+    color: #000 !important;
+    border-color: #000 !important;
+  }
+  :root:has(body[style*="rgb(255, 255, 255)"])::after {
+    mix-blend-mode: screen;
   }
   @keyframes gaming {
     0% {
-      color: rgba(255, 0, 0, 1);
-      border-color: rgba(255, 0, 0, 1);
-    }
-    12.5% {
-      color: rgba(255, 136, 0, 1);
-      border-color: rgba(255, 136, 0, 1);
-    }
-    25% {
-      color: rgba(255, 255, 0, 1);
-      border-color: rgba(255, 255, 0, 1);
-    }
-    37.5% {
-      color: rgba(136, 255, 0, 1);
-      border-color: rgba(136, 255, 0, 1);
-    }
-    50% {
-      color: rgba(0, 255, 0, 1);
-      border-color: rgba(0, 255, 0, 1);
-    }
-    62.5% {
-      color: rgba(0, 136, 255, 1);
-      border-color: rgba(0, 136, 255, 1);
-    }
-    75% {
-      color: rgba(0, 0, 255, 1);
-      border-color: rgba(0, 0, 255, 1);
-    }
-    87.5% {
-      color: rgba(136, 0, 255, 1);
-      border-color: rgba(136, 0, 255, 1);
+      transform: translateX(0);
     }
     100% {
-      color: rgba(255, 0, 0, 1);
-      border-color: rgba(255, 0, 0, 1);
+      transform: translateX(-300vw);
     }
   }
-  /*
-span {
-    background: linear-gradient(135deg, rgba(255, 0, 0, 1), rgba(255, 136, 0, 1), rgba(255, 255, 0, 1), rgba(136, 255, 0, 1), rgba(0, 255, 0, 1), rgba(0, 136, 255, 1), rgba(0, 0, 255, 1), rgba(136, 0, 255, 1), rgba(255, 0, 0, 1)) 0% center/200%;
-    animation: gaming-back 1s linear infinite;
-}
-@keyframes gaming-back {
-    0.0% {
-        background-position-x: 0%;
-    }
-    100.0% {
-        background-position-x: 200%;
-    }
-}
-*/
 }
