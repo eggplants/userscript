@@ -1,13 +1,13 @@
 /* ==UserStyle==
 @name         Gaming Twitter Lite
-@version      20210904.23.36
+@version      20261207.00.00
 @namespace    userstyles.world/user/eggplants
 @description  MAKE YOUR TWITTER MORE COLOURFUL!!!!!!!!!!!!!!!
 @author       eggplants
 @license      MIT
 ==/UserStyle== */
 
-@-moz-document domain("twitter.com") {
+@-moz-document domain("x.com"), domain("twitter.com") {
   *,
   * > * {
     animation: gaming 1s linear infinite;

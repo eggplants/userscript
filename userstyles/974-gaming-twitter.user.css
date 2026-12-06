@@ -1,30 +1,30 @@
 /* ==UserStyle==
 @name         Gaming Twitter
-@version      20210904.23.17
+@version      20261207.00.00
 @namespace    userstyles.world/user/eggplants
 @description  MAKE YOUR TWITTER MORE COLOURFUL!!!!!!!!!
 @author       eggplants
 @license      MIT
 ==/UserStyle== */
 
-@-moz-document url-prefix("https://twitter.com/"), url-prefix("https://mobile.twitter.com/") {
-  span,
+@-moz-document domain("x.com"), domain("twitter.com") {
   body,
-  div.r-f9dfq4,
-  div.r-ry3cjt,
-  div.r-m611by,
-  div.r-1j3t67a,
-  div.r-my5ep6,
-  div.r-my5ep6,
-  div.r-1h3ijdo,
-  div.r-1jgb5lz,
-  div.r-1uu6nss,
-  div.r-1i9ubto,
-  a.r-my5ep6,
-  div.r-e84r5y,
+  span,
+  article,
+  header[role="banner"],
+  [data-testid="primaryColumn"],
+  [data-testid="sidebarColumn"],
+  [data-testid="cellInnerDiv"],
+  [data-testid="DMDrawer"],
+  [data-testid="BottomBar"],
+  [data-testid="TopNavBar"],
+  [role="dialog"],
+  [role="menu"],
+  [role="listbox"],
+  [role="search"] > div > div,
+  div.r-kemksi,
   div.r-14lw9ot,
-  article.r-6416eg,
-  a.r-6416eg {
+  div.r-5zmot {
     background: linear-gradient(
         135deg,
         rgba(255, 0, 0, 1),
