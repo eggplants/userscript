@@ -1,19 +1,19 @@
 // ==UserScript==
-// @name            User-Agent Switcher
-// @namespace       http://tampermonkey.net/
-// @version         1.0
-// @description     Spoof navigator.userAgent, navigator.userAgentData and related properties on every site or per site
-// @author          eggplants
-// @homepage        https://github.com/eggplants
-// @match           *://*/*
-// @grant           GM_getValue
-// @grant           GM_setValue
-// @grant           GM_registerMenuCommand
-// @grant           unsafeWindow
-// @run-at          document-start
-// @sandbox         raw
-// @inject-into     page
-// @license         MPL-2.0
+// @name         User-Agent Switcher
+// @namespace    http://tampermonkey.net/
+// @version      1.0
+// @description  Spoof navigator.userAgent, navigator.userAgentData and related properties on every site or per site
+// @author       eggplants
+// @homepage     https://github.com/eggplants
+// @match        *://*/*
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_registerMenuCommand
+// @grant        unsafeWindow
+// @run-at       document-start
+// @sandbox      raw
+// @inject-into  page
+// @license      MPL-2.0
 // ==/UserScript==
 
 // Based on: https://github.com/ray-lothian/UserAgent-Switcher (MPL-2.0)
