@@ -1,0 +1,24 @@
+/* ==UserStyle==
+@name         Change closed issue color into merged PR
+@version      20211010.14.15
+@namespace    userstyles.world/user/eggplants
+@description  Change color of closed issue into merged PR one
+@author       eggplants
+@license      MIT
+==/UserStyle== */
+@-moz-document regexp("https://github.com/[a-z0-9]+$"),
+regexp("https://github.com/[^/]+/[^/]+/issues.*") {
+  svg.octicon.octicon-issue-closed.color-text-danger,
+  svg.octicon.octicon-issue-closed.closed {
+    fill: #b780ff !important;
+  }
+  span.State.State--closed {
+    background-color: #b780ff !important;
+  }
+  span.State.State--closed > svg {
+    fill: #000000 !important;
+  }
+  div.TimelineItem-badge.color-text-white.color-bg-danger-inverse {
+    background-color: #b780ff !important;
+  }
+}

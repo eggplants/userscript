@@ -1,0 +1,22 @@
+/* ==UserStyle==
+@name           hide extra section in github user home
+@namespace      github.com/openstyles/stylus
+@version        0.0.0
+@description    Hide extra section in GitHub Home
+@author         eggplants
+==/UserStyle== */
+
+@-moz-document url-prefix("https://github.com/") {
+  body
+    > div.logged-in.env-production.page-responsive.full-width
+    > div.application-main
+    > div
+    > div
+    > div
+    > div
+    > div
+    > main
+    > div.my-3 {
+    display: none;
+  }
+}
