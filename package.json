@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "eslint-plugin-userscripts": "^0.5.6",
-    "oxfmt": "^0.75.0",
-    "oxlint": "^1.90.0"
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0"
   }
 }
