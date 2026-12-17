@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Ad Remover
 // @namespace    http://tampermonkey.net/
-// @version      1.5
+// @version      1.6
 // @description  Skip and remove YouTube ads without click
 // @author       eggplants
 // @homepage     https://github.com/eggplants
@@ -44,8 +44,50 @@
     }
   }
 
+  // A Shorts ad is a looping video whose player gets `ad-created` (not
+  // `ad-showing`), so seeking cannot end it: move to the neighboring short in
+  // the direction the user was scrolling instead.
+  let curReelId = -1;
+  let prevReelId = -1;
+  let lastShortsSkip = 0;
+
+  function skipShortsAd() {
+    if (!location.pathname.startsWith("/shorts/")) {
+      return;
+    }
+    const player = document.querySelector("#shorts-player");
+    const reel = player && player.closest(".reel-video-in-sequence-new");
+    if (!reel) {
+      return;
+    }
+    const id = Number(reel.id);
+    if (id !== curReelId) {
+      prevReelId = curReelId;
+      curReelId = id;
+    }
+    if (!player.classList.contains("ad-created")) {
+      return;
+    }
+    const now = Date.now();
+    if (now - lastShortsSkip < 1000) {
+      return;
+    }
+    const dirs = id < prevReelId ? ["up", "down"] : ["down", "up"];
+    for (const dir of dirs) {
+      const btn = document.querySelector(
+        "#navigation-button-" + dir + ":not([aria-hidden]) button",
+      );
+      if (btn) {
+        lastShortsSkip = now;
+        btn.click();
+        return;
+      }
+    }
+  }
+
   function tick() {
     seekAdToEnd();
+    skipShortsAd();
     clickButton(".ytp-skip-ad-button");
     clickButton(".ytp-ad-skip-button-modern");
     clickButton(".ytp-ad-skip-button");
