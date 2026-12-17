@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Ad Remover
 // @namespace    http://tampermonkey.net/
-// @version      1.4
+// @version      1.5
 // @description  Skip and remove YouTube ads without click
 // @author       eggplants
 // @homepage     https://github.com/eggplants
@@ -29,7 +29,23 @@
     targ.append(newNode);
   }
 
+  // YouTube ignores untrusted (script-generated) clicks on the skip button,
+  // so jump the ad video to its end instead.
+  function seekAdToEnd() {
+    const video = document.querySelector(
+      ".html5-video-player.ad-showing video",
+    );
+    if (!video) {
+      return;
+    }
+    const d = video.duration;
+    if (Number.isFinite(d) && d > 0 && video.currentTime < d) {
+      video.currentTime = d;
+    }
+  }
+
   function tick() {
+    seekAdToEnd();
     clickButton(".ytp-skip-ad-button");
     clickButton(".ytp-ad-skip-button-modern");
     clickButton(".ytp-ad-skip-button");
